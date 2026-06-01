@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Module 2 — AI-Driven Project Analysis</title>
+<style>
+  :root { --ink:#111; --muted:#666; --rule:#e5e5e5; --accent:#1a73e8; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; height:100%; background:#fff; color:var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  .deck { height:100vh; overflow:hidden; }
+  .slide { position:absolute; inset:0; padding:6vh 8vw; display:none; flex-direction:column; background:#fff; }
+  .slide.active { display:flex; }
+  h1 { font-size: 3rem; margin: 0 0 .4rem; font-weight: 700; letter-spacing:-0.02em; }
+  h2 { font-size: 2.1rem; margin: 0 0 1.5rem; font-weight: 700; letter-spacing:-0.01em; }
+  h3 { font-size: 1.2rem; margin: 1.2rem 0 .4rem; color: var(--muted); font-weight: 600; text-transform:uppercase; letter-spacing:.05em; }
+  p, li { font-size: 1.25rem; line-height: 1.55; }
+  ul { padding-left: 1.4rem; }
+  li { margin-bottom: .5rem; }
+  code, pre { font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
+  pre { background:#fafafa; border:1px solid var(--rule); padding:1rem 1.2rem; border-radius:6px;
+    font-size: 1rem; overflow:auto; }
+  code { background:#fafafa; border:1px solid var(--rule); padding:1px 6px; border-radius:4px; font-size:.95em; }
+  .kbd { display:inline-block; border:1px solid #ccc; border-bottom-width:2px; border-radius:4px;
+    padding:1px 7px; font-family:inherit; font-size:.9em; background:#fafafa; }
+  .meta { position: fixed; bottom: 2vh; left: 8vw; right: 8vw; display:flex; justify-content:space-between;
+    color: var(--muted); font-size: .85rem; border-top: 1px solid var(--rule); padding-top: .8rem; }
+  .lead { color: var(--muted); font-size: 1.4rem; margin: 0 0 2rem; }
+  table { border-collapse: collapse; margin-top: .5rem; font-size: 1.05rem; }
+  th, td { text-align:left; padding: .55rem 1rem .55rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { color: var(--muted); font-weight:600; text-transform:uppercase; font-size:.8rem; letter-spacing:.05em; }
+  .two-col { display:grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .pill { display:inline-block; border:1px solid var(--rule); padding:2px 10px; border-radius:99px; font-size:.85rem; color:var(--muted); margin-right:.4rem;}
+  .brand { position: fixed; top: 2.2vh; right: 8vw; height: 40px; width: auto; z-index: 10; }
+</style>
+</head>
+<body>
+<img class="brand" alt="Company logo" src="data:image/jpeg;base64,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">
+<div class="deck">
+
+<section class="slide active">
+  <h1>Module 2</h1>
+  <p class="lead">AI-Driven Project Analysis</p>
+  <p><span class="pill">60 minutes</span><span class="pill">Spring Boot</span><span class="pill">Cursor 201</span></p>
+</section>
+
+<section class="slide">
+  <h2>The problem with "Agent, fix this"</h2>
+  <ul>
+    <li>Most teams use AI to fix what they already see.</li>
+    <li>The bigger lever: ask AI to find what you <em>don't</em> see.</li>
+    <li>Architecture smells, dead code, dependency risk, N+1s, missing tests, config sprawl.</li>
+    <li>Today: point Cursor at a real (messy) Spring Boot app and get a tech-debt report.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Context references: the language of project-wide AI</h2>
+  <table>
+    <tr><th>Reference</th><th>What it sends</th><th>Use when</th></tr>
+    <tr><td><code>@file</code></td><td>That one file</td><td>Focused question on a specific file</td></tr>
+    <tr><td><code>@folder</code></td><td>All files in a folder</td><td>"Audit the controllers"</td></tr>
+    <tr><td><code>@codebase</code></td><td>Whole project (via embeddings)</td><td>"Where do we handle auth?"</td></tr>
+    <tr><td><code>@git</code></td><td>Diff / branch</td><td>Review what changed</td></tr>
+    <tr><td><code>@docs</code></td><td>Indexed external docs</td><td>Framework-specific guidance</td></tr>
+  </table>
+</section>
+
+<section class="slide">
+  <h2>How indexing works (briefly)</h2>
+  <ul>
+    <li>Cursor builds an embedding index of your repo locally.</li>
+    <li><code>@codebase</code> does a semantic search, then sends the top-K chunks to the model.</li>
+    <li>It is <strong>not</strong> the whole codebase in the prompt — the model still sees a slice.</li>
+    <li>So: phrasing matters. "Find auth-related code" beats "show me everything".</li>
+  </ul>
+  <h3>Quick wins</h3>
+  <ul>
+    <li>Keep your codebase indexed (Settings → Indexing).</li>
+    <li><code>.cursorignore</code> generated files, vendor, build output. It speeds search and improves recall.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>The audit prompt pattern</h2>
+<pre>@codebase Act as a senior Java engineer reviewing this Spring Boot service.
+
+Produce:
+1. Architecture summary — components, data flow, external deps.
+2. Top 10 issues ranked by severity (correctness > security > perf > style).
+3. For each: file:line, why it matters, suggested fix.
+4. Dead code candidates with confidence level.
+5. What tests are missing and where to start.
+
+Stay terse. Do not propose changes — just diagnose.</pre>
+  <p style="margin-top:1rem; color:var(--muted)">Notice: a role, a scope, an output schema, a constraint. That's the recipe.</p>
+</section>
+
+<section class="slide">
+  <h2>Why "diagnose, don't fix"</h2>
+  <div class="two-col">
+    <div>
+      <h3>If you say "fix it"</h3>
+      <ul>
+        <li>You get sprawling diffs.</li>
+        <li>Fixes get tangled.</li>
+        <li>Hard to review.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>If you say "diagnose"</h3>
+      <ul>
+        <li>You get a list.</li>
+        <li>You pick the 2-3 that matter.</li>
+        <li>Each fix is a focused Edit or Agent call.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Patterns for different audits</h2>
+  <h3>Security audit</h3>
+<pre>@codebase Scan for: SQL injection, missing authz checks, secrets in code,
+unsafe deserialization, CSRF gaps, hardcoded credentials. Report file:line.</pre>
+  <h3>Performance audit</h3>
+<pre>@codebase Find N+1 query patterns, missing pagination, blocking I/O on
+request threads, unbounded caches, and synchronous external calls.</pre>
+  <h3>Test coverage audit</h3>
+<pre>@codebase Which service methods have no test? Rank by branching complexity
+and external dependency surface.</pre>
+</section>
+
+<section class="slide">
+  <h2>From audit → action</h2>
+  <ol>
+    <li>Run the audit in <strong>Ask</strong> mode.</li>
+    <li>Save the report into <code>NOTES.md</code> or a chat tab — you'll reference it.</li>
+    <li>For each finding, decide: fix now, fix later, won't fix.</li>
+    <li>For "fix now": new chat per finding, paste the relevant slice, use Edit or Agent.</li>
+    <li>Re-run the audit after the batch. The list should shrink.</li>
+  </ol>
+</section>
+
+<section class="slide">
+  <h2>Hands-on (35 min)</h2>
+  <ol>
+    <li>Open <code>module-2-project-analysis/project/</code> in Cursor.</li>
+    <li>Index it. Wait for the indicator.</li>
+    <li>Add a <code>.cursorignore</code> for <code>target/</code>.</li>
+    <li>Run the architecture summary prompt.</li>
+    <li>Run the audit prompt — capture the findings.</li>
+    <li>Pick the top 2 findings. Fix one with Edit, one with Agent.</li>
+    <li>Re-run the audit. Compare.</li>
+  </ol>
+  <p style="margin-top:1rem; color:var(--muted)">Detailed steps in <code>module-2-project-analysis/README.md</code>.</p>
+</section>
+
+<section class="slide">
+  <h2>Recap & next</h2>
+  <ul>
+    <li>Cursor 201 means: ask AI for diagnosis first, fixes second.</li>
+    <li>The audit prompt pattern travels: keep it in your rules folder.</li>
+    <li>@codebase is a search, not a memory dump — phrase your queries.</li>
+  </ul>
+  <h3>Next module</h3>
+  <p>Module 3 — Agent-Driven SDLC. We'll go from "diagnose" to "build a feature end-to-end" with tests and docs.</p>
+</section>
+
+</div>
+
+<div class="meta">
+  <span>Cursor 201 · Module 2 · Project Analysis</span>
+  <span><span id="n">1</span> / <span id="t">10</span></span>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const n = document.getElementById('n');
+  const t = document.getElementById('t');
+  t.textContent = slides.length;
+  let i = 0;
+  function go(d) {
+    slides[i].classList.remove('active');
+    i = Math.max(0, Math.min(slides.length - 1, i + d));
+    slides[i].classList.add('active');
+    n.textContent = i + 1;
+  }
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight','PageDown',' '].includes(e.key)) go(1);
+    if (['ArrowLeft','PageUp'].includes(e.key)) go(-1);
+    if (e.key === 'Home') { go(-i); }
+    if (e.key === 'End') { go(slides.length - 1 - i); }
+  });
+  document.addEventListener('click', e => { if (e.target.closest('a')) return; go(1); });
+</script>
+</body>
+</html>
